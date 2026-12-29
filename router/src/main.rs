@@ -202,7 +202,7 @@ struct Args {
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    sweep::start_signal_trigger()?;
+    reinit::start_signal_trigger()?;
     // Pattern match configuration
     let args: Args = Args::parse();
 

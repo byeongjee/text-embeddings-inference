@@ -15,7 +15,7 @@ name = "text-embeddings-router"
 path = "src/main.rs"
 
 [dependencies]
-sweep = { path = "../../../sweep" }
+reinit = { path = "../../../reinit" }
 anyhow = { workspace = true }
 text-embeddings-backend = { path = "../backends", features = ["clap"] }
 text-embeddings-core = { path = "../core" }

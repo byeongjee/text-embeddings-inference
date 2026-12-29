@@ -3819,6 +3819,25 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "2b15c43186be67a4fd63bee50d0303afffcef381492ebe2c5d87f324e1b8815c"
 
 [[package]]
+name = "reinit"
+version = "0.1.0"
+dependencies = [
+ "libc",
+ "parking_lot",
+ "reinit-macros",
+ "signal-hook",
+]
+
+[[package]]
+name = "reinit-macros"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 3.0.5",
+]
+
+[[package]]
 name = "reqwest"
 version = "0.12.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4376,25 +4395,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292"
 
 [[package]]
-name = "sweep"
-version = "0.1.0"
-dependencies = [
- "libc",
- "parking_lot",
- "signal-hook",
- "sweep-macros",
-]
-
-[[package]]
-name = "sweep-macros"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.5",
-]
-
-[[package]]
 name = "syn"
 version = "1.0.109"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4520,9 +4520,9 @@ dependencies = [
  "anyhow",
  "clap",
  "rand 0.9.0",
+ "reinit",
  "serde",
  "serde_json",
- "sweep",
  "text-embeddings-backend",
  "text-embeddings-core",
  "tokenizers",
@@ -4580,11 +4580,11 @@ dependencies = [
  "is_close",
  "memmap2",
  "nohash-hasher",
+ "reinit",
  "safetensors",
  "serde",
  "serde_json",
  "serial_test",
- "sweep",
  "text-embeddings-backend-core",
  "thiserror 1.0.69",
  "tokenizers",
@@ -4674,12 +4674,12 @@ dependencies = [
  "opentelemetry-otlp 0.16.0",
  "opentelemetry_sdk 0.23.0",
  "prost 0.12.6",
+ "reinit",
  "reqwest",
  "serde",
  "serde_json",
  "serial_test",
  "simsimd",
- "sweep",
  "text-embeddings-backend",
  "text-embeddings-core",
  "thiserror 1.0.69",

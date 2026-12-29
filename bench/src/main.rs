@@ -78,7 +78,7 @@ struct SinkRecord {
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    sweep::start_signal_trigger()?;
+    reinit::start_signal_trigger()?;
     let cli = Cli::parse();
     let start = Instant::now();
 

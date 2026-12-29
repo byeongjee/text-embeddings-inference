@@ -9,7 +9,7 @@ clap = { workspace = true }
 rand = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }
-sweep = { path = "../../../sweep" }
+reinit = { path = "../../../reinit" }
 text-embeddings-backend = { path = "../backends", features = ["candle"] }
 text-embeddings-core = { path = "../core" }
 tokenizers = { workspace = true }

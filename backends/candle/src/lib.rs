@@ -11,7 +11,7 @@ use candle::{DType, Device};
 use candle_nn::VarBuilder;
 use nohash_hasher::BuildNoHashHasher;
 use serde::{de::Deserializer, Deserialize};
-use sweep::Reinitializable;
+use reinit::Reinit;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use text_embeddings_backend_core::{
@@ -154,13 +154,13 @@ enum Config {
     Llama(LlamaConfig),
 }
 
-/// The weights and what they were loaded from: the sweep keeps only the
-/// arguments of `new`, and restoring loads the model again.
-#[derive(Reinitializable)]
-#[reinitializable(
-    swept = (PathBuf, String, ModelType, Option<Vec<String>>),
-    sweep = CandleBackend::settings,
-    reinitialize = CandleBackend::from_settings
+/// The weights and what they were loaded from: the discard keeps only the
+/// arguments of `new`, and the rebuild loads the model again.
+#[derive(Reinit)]
+#[reinit(
+    discarded = (PathBuf, String, ModelType, Option<Vec<String>>),
+    discard = CandleBackend::settings,
+    rebuild = CandleBackend::from_settings
 )]
 pub struct CandleBackend {
     device: Device,
